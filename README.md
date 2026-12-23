@@ -22,7 +22,11 @@ What has been run, where, and with what result: [docs/status.md](docs/status.md)
 Everything is pinned to the gcad commit in `GCAD_REV`. The scripts read gcad's examples from
 `GCAD_REPO` (default `../gcad`, then `target/gcad`) and run the binary in `GCAD`.
 
+Building gcad on Linux needs pkg-config and `libdbus-1-dev` (with the view features gcad-remote
+uses keyring's secret-service backend):
+
 ```sh
+sudo apt-get install -y libdbus-1-dev pkg-config
 sh scripts/fetch-gcad.sh --build     # clone gcad at GCAD_REV into target/gcad and build it
 # or: cargo install --git https://github.com/v0l/gcad --rev $(cat GCAD_REV) gcad --features game-assets
 sh scripts/doctor.sh                 # what can run on this machine

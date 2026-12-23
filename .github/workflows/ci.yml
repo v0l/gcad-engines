@@ -44,7 +44,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: target/gcad -> target
-      - run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev libudev-dev libasound2-dev
+      - run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev libudev-dev libasound2-dev libdbus-1-dev
       - run: sh scripts/fetch-gcad.sh --build
       - run: cd target/gcad && cargo build --release -p gcad2glb
       - run: tar -C target/gcad/target/release -cf gcad-bin.tar gcad gcad2glb
@@ -98,7 +98,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: native-tests -> target
-      - run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libwayland-dev libxkbcommon-dev libudev-dev
+      - run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libwayland-dev libxkbcommon-dev libudev-dev libdbus-1-dev
       - run: sh scripts/sync-cargo-pins.sh && cp target/gcad/Cargo.lock native-tests/Cargo.lock
       - run: GCAD=$PWD/bin/gcad sh scripts/check-fbx.sh
 

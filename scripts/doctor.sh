@@ -45,6 +45,14 @@ fi
 
 if have cargo; then report cargo yes "$(cargo --version)"; else report cargo no "cargo not on PATH"; fi
 
+case "$(uname -s)" in
+Linux*) if have pkg-config && pkg-config --exists dbus-1; then
+        report dbus yes "dbus-1 $(pkg-config --modversion dbus-1)"
+    else
+        report dbus no "install libdbus-1-dev and pkg-config to build gcad"
+    fi ;;
+esac
+
 for t in wasm32-unknown-unknown aarch64-linux-android; do
     if have rustup && rustup target list --installed 2>/dev/null | grep -qx "$t"; then
         report "$t" yes "rust target installed"
