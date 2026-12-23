@@ -9,6 +9,12 @@ if want syntax; then
     for script in "$root"/scripts/*.sh "$root"/godot/*.sh "$root"/unity/*.sh "$root"/fbx-helper/*.sh; do sh -n "$script"; done
     if command -v shellcheck >/dev/null 2>&1; then shellcheck -S warning "$root"/scripts/*.sh "$root"/godot/*.sh; fi
 fi
+if want ci; then
+    bad=$(awk '/^  [a-z][a-z-]*:/ && !/run:/ { job = $1 }
+        (job == "gcad:" || job == "fbx:") && /apt-get install/ && /libwayland-dev/ && !/libdbus-1-dev/ { print job, $0 }' \
+        "${CI_YML:-$root/.github/workflows/ci.yml}")
+    [ -z "$bad" ] || { printf 'apt step for gcad lacks libdbus-1-dev: %s\n' "$bad" >&2; exit 1; }
+fi
 if want fixtures; then
     sh "$root/scripts/game-assets.sh" prepare-fixtures >/dev/null
     GCAD_MVP_CHECK=1 sh "$root/scripts/mvp.sh" plate.gasset
